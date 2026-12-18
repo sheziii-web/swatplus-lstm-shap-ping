@@ -1,0 +1,31 @@
+# raw and restricted data
+data/raw/
+*.pcp
+*.tmp
+*.hmd
+*.slr
+*.wnd
+*observed*.csv
+# SWAT+ model folders and large outputs
+TxtInOut/
+Scenarios/
+*_day.txt
+*_mon.txt
+*_aa.txt
+*.sqlite
+*.spt
+*.sptb
+*.tif
+*.shp
+*.dbf
+*.shx
+*.prj
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# results are kept private until publication
+results/
+*.png
+*.csv
