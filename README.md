@@ -1,16 +1,14 @@
-# Hybrid SWAT+–LSTM streamflow modelling with SHAP interpretability
+# Hybrid SWAT+–LSTM streamflow modelling
 ### Chiang Mai – Lamphun, Upper Ping River Basin, Thailand
 
 Graduate research project · Environmental Science Research Center, Chiang Mai University · *work in progress*
 
-This repository documents the **workflow and code** of a hybrid modelling framework. A process-based hydrological model (**SWAT+**) is coupled with a deep-learning post-processor (**LSTM**). The predictions are then explained with **SHAP** to identify which simulated hydrological processes drive them. The study area is the crop-dominated Chiang Mai – Lamphun part of the Ping River basin in northern Thailand.
+This repository documents the **workflow and code** of a hybrid modelling framework in which a process-based hydrological model (**SWAT+**) is coupled with a deep-learning post-processor (**LSTM**) that corrects simulated streamflow toward observed flow. The study area is the crop-dominated Chiang Mai – Lamphun part of the Ping River basin in northern Thailand.
 
 > **Note:** results, figures and data are not included while the associated manuscript is in preparation. They will be added after publication.
 
-## Research questions
-1. **Hybrid accuracy.** How can a high-accuracy data-driven post-processor (LSTM) be built on SWAT+ output? Which set of input features is responsible for the improvement?
-2. **Interpretability.** Which physically meaningful SWAT+ processes are most influential for the predictions, according to SHAP? Can regional hydrogeological characteristics explain them?
-3. **Water security.** How does the SWAT+-simulated water supply compare with peak crop water demand?
+## Research question
+**Hybrid accuracy.** How can a high-accuracy data-driven post-processor (LSTM) be built on SWAT+ output to improve daily streamflow simulation?
 
 ## Workflow
 ```
@@ -21,16 +19,12 @@ This repository documents the **workflow and code** of a hybrid modelling framew
 5. Iterative calibration: single-site, then multi-site CALSI, with physical-consistency screening
 6. Validation and water-balance checks of the SWAT+ baseline
 7. Area-weighted SWAT+ process variables for the gauge catchment (LSTM input features)
-8. LSTM post-processor: input schemes and feature-set selection          (Q1)
-9. SHAP interpretation, linked to regional hydrogeology                   (Q2)
-10. Crop-demand scenario and supply–demand comparison                      (Q3)
+8. LSTM post-processor: data preparation and training
 ```
 
 ## Progress
 - [x] Steps 1–7: SWAT+ model built, calibrated and validated; feature-extraction pipeline in place
-- [ ] Step 8: LSTM post-processor
-- [ ] Step 9: SHAP interpretation
-- [ ] Step 10: Supply vs crop demand
+- [x] Step 8: LSTM post-processor trained
 
 ## Documentation
 | Step | Document |
@@ -39,8 +33,7 @@ This repository documents the **workflow and code** of a hybrid modelling framew
 | Observed-data QC | [docs/02_observed_data_qc.md](docs/02_observed_data_qc.md) |
 | Sensitivity and calibration | [docs/03_calibration.md](docs/03_calibration.md) |
 | Baseline evaluation protocol | [docs/04_baseline_evaluation.md](docs/04_baseline_evaluation.md) |
-| LSTM post-processor design | [docs/05_lstm_design.md](docs/05_lstm_design.md) |
-| SHAP interpretation design | [docs/06_shap_design.md](docs/06_shap_design.md) |
+| LSTM post-processor | [docs/05_lstm_design.md](docs/05_lstm_design.md) |
 
 ## Code
 | Script | Purpose |
@@ -49,10 +42,10 @@ This repository documents the **workflow and code** of a hybrid modelling framew
 | `scripts/evaluate_gauges.py` | Computes daily and monthly KGE, NSE, logNSE, r and PBIAS for several gauges and periods |
 | `scripts/screen_multisite_calsi.py` | Recomputes per-site KGE for a SWAT+ Toolbox multi-site CALSI run and flags physically inconsistent (corrupted) rows |
 | `scripts/set_toolbox_final_parameters.py` | Writes a parameter set, run period and print settings into a SWAT+ Toolbox project file |
-| *coming* | LSTM training and feature-selection scripts; SHAP analysis scripts |
+| `scripts/train_lstm.py` | Prepares the input sequences and trains the LSTM post-processor (PyTorch) |
 
 ## Tools
-SWAT+ · QSWAT+ / QGIS · SWAT+ Editor · SWAT+ Toolbox · Python (pandas, NumPy, Matplotlib, PyTorch, SHAP)
+SWAT+ · QSWAT+ / QGIS · SWAT+ Editor · SWAT+ Toolbox · Python (pandas, NumPy, Matplotlib, PyTorch)
 
 ## Author
 **Muhammad Shahrukh Ansari**, Graduate Researcher, Environmental Science Research Center, Chiang Mai University, Thailand
