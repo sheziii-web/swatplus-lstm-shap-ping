@@ -14,4 +14,4 @@ Features are extracted with `scripts/build_swat_features.py` (area-weighted, fol
 - Inputs normalised with training-period statistics only.
 - Sequence (look-back) length and hyperparameters tuned on the validation period.
 - Several random seeds, to report the mean and spread.
-- Implemented in PyTorch: `scripts/train_lstm.py`.
+- Implemented in PyTorch: `scripts/lstm_common.py` (model and training) and `scripts/tune.py` (look-back tuning).
