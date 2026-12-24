@@ -42,7 +42,8 @@ This repository documents the **workflow and code** of a hybrid modelling framew
 | `scripts/evaluate_gauges.py` | Computes daily and monthly KGE, NSE, logNSE, r and PBIAS for several gauges and periods |
 | `scripts/screen_multisite_calsi.py` | Recomputes per-site KGE for a SWAT+ Toolbox multi-site CALSI run and flags physically inconsistent (corrupted) rows |
 | `scripts/set_toolbox_final_parameters.py` | Writes a parameter set, run period and print settings into a SWAT+ Toolbox project file |
-| `scripts/train_lstm.py` | Prepares the input sequences and trains the LSTM post-processor (PyTorch) |
+| `scripts/lstm_common.py` | LSTM post-processor (PyTorch): sequence building, training-period scaling, chronological split, training with early stopping on validation NSE, and evaluation metrics |
+| `scripts/tune.py` | Tunes the look-back length (15, 30, 60 days) and target transform on the validation period |
 
 ## Tools
 SWAT+ · QSWAT+ / QGIS · SWAT+ Editor · SWAT+ Toolbox · Python (pandas, NumPy, Matplotlib, PyTorch)
